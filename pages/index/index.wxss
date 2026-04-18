@@ -1,0 +1,297 @@
+.page {
+  padding: 28rpx;
+}
+
+.hero {
+  padding: 28rpx 8rpx 32rpx;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(117, 74, 30, 0.1);
+  color: #754a1e;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+}
+
+.title {
+  display: block;
+  margin-top: 22rpx;
+  font-size: 56rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #2e241b;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #6c5947;
+}
+
+.quick-row {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+
+.quick-item {
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(125, 79, 44, 0.12);
+  color: #6d4728;
+  font-size: 24rpx;
+}
+
+.card {
+  margin-top: 24rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 251, 245, 0.95);
+  box-shadow: 0 18rpx 44rpx rgba(88, 63, 33, 0.08);
+}
+
+.upload-card {
+  margin-top: 0;
+}
+
+.section-head {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2e241b;
+}
+
+.section-tip {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #876f58;
+}
+
+.primary-btn,
+.accent-btn,
+.ghost-btn {
+  width: 100%;
+  min-height: 88rpx;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+  line-height: 88rpx;
+}
+
+.primary-btn,
+.accent-btn {
+  border: none;
+  color: #fff8ef;
+  background: linear-gradient(135deg, #d36f31 0%, #b44a25 100%);
+}
+
+.ghost-btn {
+  margin-top: 24rpx;
+  border: 2rpx solid #d2b18f;
+  background: transparent;
+  color: #7c5532;
+}
+
+.ghost-btn-disabled {
+  opacity: 0.78;
+}
+
+.switch-row {
+  margin-top: 18rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.switch-label {
+  font-size: 24rpx;
+  color: #7f654f;
+}
+
+.preview-image {
+  width: 100%;
+  height: 420rpx;
+  margin-top: 24rpx;
+  border-radius: 22rpx;
+  background: #f6eee1;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+  margin-bottom: 24rpx;
+}
+
+.chip {
+  padding: 16rpx 24rpx;
+  border-radius: 999rpx;
+  background: #f3e6d4;
+  color: #75583b;
+  font-size: 26rpx;
+}
+
+.chip-active {
+  background: #7d4f2c;
+  color: #fff7ec;
+}
+
+.result-card {
+  margin-bottom: 48rpx;
+}
+
+.result-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.result-image {
+  width: 100%;
+  height: 560rpx;
+  border-radius: 22rpx;
+  background: #f6eee1;
+}
+
+.preview-tip {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #8b725a;
+}
+
+.stats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18rpx;
+}
+
+.summary-box {
+  padding: 22rpx;
+  border-radius: 20rpx;
+  background: #f7efe2;
+}
+
+.summary-label {
+  display: block;
+  font-size: 22rpx;
+  color: #8c735b;
+}
+
+.summary-value {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #36281d;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: #fcf8f2;
+  border: 2rpx solid transparent;
+}
+
+.legend-item-active {
+  border-color: #c4532d;
+  background: #fff4ea;
+}
+
+.legend-swatch {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 10rpx;
+  border: 2rpx solid rgba(46, 36, 27, 0.1);
+}
+
+.legend-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.legend-name {
+  font-size: 26rpx;
+  color: #4b3828;
+}
+
+.legend-count {
+  font-size: 24rpx;
+  color: #8a7158;
+}
+
+.fold-btn {
+  margin-top: 6rpx;
+  border: 2rpx solid #ddc5a8;
+  border-radius: 14rpx;
+  background: #f9f1e6;
+  color: #79583c;
+  font-size: 24rpx;
+  line-height: 70rpx;
+}
+
+.replace-box {
+  margin-top: 22rpx;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  background: #f8efe4;
+}
+
+.replace-title {
+  font-size: 24rpx;
+  color: #735940;
+}
+
+.palette-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+
+.palette-dot {
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(52, 36, 22, 0.2);
+}
+
+.palette-dot-active {
+  transform: scale(1.1);
+  border-color: #2d1e13;
+}
+
+.hidden-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

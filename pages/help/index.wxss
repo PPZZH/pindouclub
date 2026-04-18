@@ -1,0 +1,30 @@
+.hero {
+  margin-top: 0;
+}
+
+.title {
+  display: block;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.q {
+  display: block;
+  font-size: 28rpx;
+  color: #4d3928;
+  font-weight: 700;
+}
+
+.a {
+  display: block;
+  margin-top: 8rpx;
+  color: #725842;
+  font-size: 25rpx;
+  line-height: 1.7;
+}
+
+.accent {
+  border-radius: 14rpx;
+  background: #ca572e;
+  color: #fff8ef;
+}

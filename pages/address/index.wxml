@@ -1,0 +1,32 @@
+<view class="page app-shell">
+  <view class="block-card">
+    <text class="section-title">新增地址</text>
+    <input class="field" placeholder="收件人姓名" data-field="receiver" value="{{form.receiver}}" bindinput="handleInput" />
+    <input class="field" placeholder="手机号" type="number" data-field="phone" value="{{form.phone}}" bindinput="handleInput" />
+    <input class="field" placeholder="省市区（例：上海市 浦东新区）" data-field="region" value="{{form.region}}" bindinput="handleInput" />
+    <input class="field" placeholder="详细地址" data-field="detail" value="{{form.detail}}" bindinput="handleInput" />
+    <view class="default-row">
+      <text>设为默认地址</text>
+      <switch checked="{{form.isDefault}}" color="#c8552d" bindchange="handleSwitchDefault" />
+    </view>
+    <button class="accent" bindtap="handleAddAddress">添加地址</button>
+  </view>
+
+  <view class="block-card" wx:if="{{addresses.length === 0}}">
+    <text class="minor">还没有地址，先添加一个吧。</text>
+  </view>
+
+  <view class="block-card" wx:for="{{addresses}}" wx:key="id">
+    <view class="line">
+      <text class="name">{{item.receiver}} {{item.phone}}</text>
+      <text class="default" wx:if="{{item.isDefault}}">默认</text>
+    </view>
+    <text class="minor">{{item.region}} {{item.detail}}</text>
+    <view class="btn-row">
+      <button size="mini" class="ghost" data-id="{{item.id}}" bindtap="handleSetDefault">
+        {{selectMode ? '选择地址' : '设为默认'}}
+      </button>
+      <button size="mini" class="danger" data-id="{{item.id}}" bindtap="handleDelete">删除</button>
+    </view>
+  </view>
+</view>

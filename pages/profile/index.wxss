@@ -1,0 +1,54 @@
+.hero {
+  margin-top: 0;
+}
+
+.hello {
+  display: block;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.stats-row {
+  margin-top: 16rpx;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10rpx;
+}
+
+.stat {
+  padding: 12rpx 8rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  background: #f4e7d5;
+}
+
+.num {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #5b3f28;
+}
+
+.label {
+  font-size: 20rpx;
+  color: #7f6650;
+}
+
+.menu-item {
+  padding: 16rpx 0;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1rpx solid #f0e3d2;
+  color: #553e2d;
+  font-size: 28rpx;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.accent {
+  border-radius: 14rpx;
+  background: #ca572f;
+  color: #fff8ef;
+}

@@ -1,0 +1,67 @@
+<view class="page app-shell" wx:if="{{order}}">
+  <view class="block-card">
+    <text class="title">{{order.type === 'custom' ? '定制订单' : '商品订单'}}</text>
+    <text class="minor">订单号 {{order.id}}</text>
+    <text class="status">{{order.status}}</text>
+    <text class="minor">{{order.createdAt}}</text>
+  </view>
+
+  <view class="block-card">
+    <text class="section-title">商品明细</text>
+    <view class="line" wx:for="{{order.items}}" wx:key="index">
+      <text>{{item.title}} x {{item.count}}</text>
+      <text>¥{{item.price * item.count}}</text>
+    </view>
+    <text class="amount">订单金额 ¥{{order.amount}}</text>
+  </view>
+
+  <view class="block-card" wx:if="{{order.type === 'custom' && order.customData}}">
+    <text class="section-title">定制信息</text>
+    <text class="minor">风格：{{order.customData.style || '未指定'}}</text>
+    <image
+      wx:if="{{order.customData.draft && order.customData.draft.preview}}"
+      class="preview"
+      src="{{order.customData.draft.preview}}"
+      mode="aspectFit"
+    />
+    <image
+      wx:if="{{order.customData.referenceImage}}"
+      class="preview"
+      src="{{order.customData.referenceImage}}"
+      mode="aspectFit"
+    />
+  </view>
+
+  <view class="block-card" wx:if="{{order.address}}">
+    <text class="section-title">收货地址</text>
+    <text>{{order.address.receiver}} {{order.address.phone}}</text>
+    <text class="minor">{{order.address.region}} {{order.address.detail}}</text>
+  </view>
+
+  <view class="block-card" wx:if="{{order.note}}">
+    <text class="section-title">订单备注</text>
+    <text class="minor">{{order.note}}</text>
+  </view>
+
+  <view class="block-card">
+    <button class="accent" bindtap="handleNextStep">推进到下一状态</button>
+  </view>
+
+  <view class="block-card" wx:if="{{order.status === '已完成'}}">
+    <text class="section-title">订单评价</text>
+    <view class="star-row">
+      <text
+        wx:for="{{ratingOptions}}"
+        wx:key="*this"
+        class="star {{reviewScore >= item ? 'star-active' : ''}}"
+        data-score="{{item}}"
+        bindtap="handlePickScore"
+      >
+        ★
+      </text>
+    </view>
+    <textarea class="review-input" placeholder="说说成品满意度和建议（可选）" bindinput="handleInputReview" value="{{reviewText}}" />
+    <button class="accent" bindtap="handleSubmitReview">提交评价</button>
+    <text wx:if="{{order.review && order.review.createdAt}}" class="minor">已评价：{{order.review.createdAt}}</text>
+  </view>
+</view>

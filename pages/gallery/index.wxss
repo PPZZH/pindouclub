@@ -1,0 +1,147 @@
+.page {
+  padding-bottom: 40rpx;
+}
+
+.hero {
+  margin-top: 0;
+  background: linear-gradient(135deg, #fff9f0 0%, #f4e4cc 100%);
+}
+
+.title {
+  display: block;
+  font-size: 46rpx;
+  font-weight: 700;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #7c6248;
+}
+
+.mini-btn {
+  margin-top: 16rpx;
+  width: 220rpx;
+  border-radius: 999rpx;
+  background: #c7552e;
+  color: #fff8ef;
+  font-size: 24rpx;
+}
+
+.search {
+  height: 78rpx;
+  padding: 0 24rpx;
+  border-radius: 16rpx;
+  background: #f5ede1;
+  font-size: 26rpx;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 16rpx;
+}
+
+.chip {
+  padding: 12rpx 22rpx;
+  border-radius: 999rpx;
+  background: #f1e4d2;
+  color: #6d523a;
+  font-size: 24rpx;
+}
+
+.chip-active {
+  background: #8b5531;
+  color: #fff7ed;
+}
+
+.list {
+  margin-top: 18rpx;
+}
+
+.work-card {
+  margin-top: 18rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 250, 244, 0.95);
+  overflow: hidden;
+  box-shadow: 0 10rpx 24rpx rgba(89, 62, 34, 0.08);
+}
+
+.cover {
+  width: 100%;
+  height: 320rpx;
+}
+
+.meta {
+  padding: 18rpx 20rpx 10rpx;
+}
+
+.name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 12rpx;
+}
+
+.tag {
+  padding: 6rpx 12rpx;
+  border-radius: 999rpx;
+  background: #f4ebde;
+  color: #7f6042;
+  font-size: 20rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 14rpx;
+  padding: 0 20rpx 18rpx;
+}
+
+.ghost,
+.accent {
+  flex: 1;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+}
+
+.ghost {
+  background: #f6ecdf;
+  color: #735134;
+}
+
+.accent {
+  background: #c9562e;
+  color: #fff8ef;
+}
+
+.section-title {
+  display: block;
+  margin-bottom: 8rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.product-card {
+  margin-top: 14rpx;
+  padding: 16rpx;
+  border-radius: 18rpx;
+  background: #fff6ea;
+}
+
+.product-cover {
+  width: 100%;
+  height: 240rpx;
+  border-radius: 12rpx;
+}
+
+.product-meta {
+  margin: 10rpx 0;
+}

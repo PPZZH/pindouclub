@@ -1,0 +1,51 @@
+<view class="page app-shell">
+  <view class="block-card hero">
+    <text class="hello">你好，欢迎回来</text>
+    <text class="minor">这里可以管理你的拼豆图、订单和收货信息。</text>
+    <view class="stats-row">
+      <view class="stat">
+        <text class="num">{{stats.orderCount}}</text>
+        <text class="label">订单</text>
+      </view>
+      <view class="stat">
+        <text class="num">{{stats.cartCount}}</text>
+        <text class="label">购物车</text>
+      </view>
+      <view class="stat">
+        <text class="num">{{stats.favoriteCount}}</text>
+        <text class="label">收藏</text>
+      </view>
+      <view class="stat">
+        <text class="num">{{stats.addressCount}}</text>
+        <text class="label">地址</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="block-card menu">
+    <view class="menu-item" bindtap="handleGoOrders">
+      <text>我的订单</text>
+      <text>></text>
+    </view>
+    <view class="menu-item" bindtap="handleGoCart">
+      <text>购物车</text>
+      <text>></text>
+    </view>
+    <view class="menu-item" bindtap="handleGoAddress">
+      <text>地址管理</text>
+      <text>></text>
+    </view>
+    <view class="menu-item" bindtap="handleGoCustomize">
+      <text>提交定制需求</text>
+      <text>></text>
+    </view>
+    <view class="menu-item" bindtap="handleGoHelp">
+      <text>帮助中心</text>
+      <text>></text>
+    </view>
+  </view>
+
+  <view class="block-card">
+    <button class="accent" bindtap="handleContact">联系客服（复制微信号）</button>
+  </view>
+</view>

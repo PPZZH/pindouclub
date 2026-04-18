@@ -1,0 +1,61 @@
+<view class="page app-shell">
+  <view class="hero block-card">
+    <text class="title">作品库</text>
+    <text class="subtitle">先看案例，再选同款风格做你的拼豆图</text>
+    <button class="mini-btn" bindtap="handleGoCustomize">我要定制</button>
+  </view>
+
+  <view class="block-card">
+    <input
+      class="search"
+      placeholder="搜索风格、标签，如 宠物 / 情侣 / 头像"
+      value="{{keyword}}"
+      bindinput="handleInputKeyword"
+    />
+    <view class="chip-row">
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="chip {{category === item ? 'chip-active' : ''}}"
+        data-item="{{item}}"
+        bindtap="handlePickCategory"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <view class="list">
+    <view class="work-card" wx:for="{{works}}" wx:key="id">
+      <image class="cover" src="{{item.cover}}" mode="aspectFill" bindtap="handleOpenWork" data-id="{{item.id}}" />
+      <view class="meta">
+        <text class="name">{{item.title}}</text>
+        <text class="minor">{{item.priceRange}} · {{item.category}}</text>
+        <view class="tag-row">
+          <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+      <view class="actions">
+        <button size="mini" class="ghost" bindtap="handleToggleFavorite" data-id="{{item.id}}">
+          {{item.isFavorite ? '已收藏' : '收藏'}}
+        </button>
+        <button size="mini" class="accent" bindtap="handleOpenWork" data-id="{{item.id}}">看详情</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="block-card">
+    <text class="section-title">标准商品</text>
+    <view class="product-card" wx:for="{{products}}" wx:key="id">
+      <image class="product-cover" src="{{item.cover}}" mode="aspectFill" bindtap="handleOpenProduct" data-id="{{item.id}}" />
+      <view class="product-meta">
+        <text class="name">{{item.title}}</text>
+        <text class="minor">¥{{item.price}} · {{item.cycle}}</text>
+      </view>
+      <view class="actions">
+        <button size="mini" class="ghost" bindtap="handleOpenProduct" data-id="{{item.id}}">详情</button>
+        <button size="mini" class="accent" bindtap="handleAddProduct" data-id="{{item.id}}">加购</button>
+      </view>
+    </view>
+  </view>
+</view>

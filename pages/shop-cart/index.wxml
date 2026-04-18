@@ -1,0 +1,40 @@
+<view class="page app-shell">
+  <view wx:if="{{cart.length === 0}}" class="block-card empty">
+    <text class="empty-title">购物车还是空的</text>
+    <text class="minor">先去选一个标准款，或者回首页生成图稿下定制单。</text>
+    <button class="accent" bindtap="handleGoGallery">去逛作品</button>
+  </view>
+
+  <view wx:else>
+    <view class="block-card" wx:for="{{cart}}" wx:key="_key">
+      <view class="row">
+        <image class="cover" src="{{item.image}}" mode="aspectFill" />
+        <view class="meta">
+          <text class="name">{{item.title}}</text>
+          <text class="minor">{{item.spec}} · ¥{{item.price}}</text>
+          <view class="stepper">
+            <button size="mini" class="step-btn" bindtap="handleMinus" data-product-id="{{item.productId}}" data-spec="{{item.spec}}" data-count="{{item.count}}">-</button>
+            <text class="count">{{item.count}}</text>
+            <button size="mini" class="step-btn" bindtap="handlePlus" data-product-id="{{item.productId}}" data-spec="{{item.spec}}" data-count="{{item.count}}">+</button>
+            <button size="mini" class="delete-btn" bindtap="handleDelete" data-product-id="{{item.productId}}" data-spec="{{item.spec}}">删除</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="block-card">
+      <text class="section-title">收货地址</text>
+      <view class="address-box" bindtap="handleGoAddress">
+        <text wx:if="{{address}}">{{address.receiver}} {{address.phone}} {{address.region}} {{address.detail}}</text>
+        <text wx:else>请选择收货地址</text>
+      </view>
+      <textarea class="remark" placeholder="订单备注（可选）" bindinput="handleInputRemark" value="{{remark}}" />
+    </view>
+
+    <view class="block-card total-card">
+      <text class="count-line">共 {{totalCount}} 件</text>
+      <text class="price">合计 ¥{{totalAmount}}</text>
+      <button class="accent" bindtap="handleCheckout">提交并去支付</button>
+    </view>
+  </view>
+</view>

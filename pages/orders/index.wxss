@@ -1,0 +1,68 @@
+.tab-row {
+  margin-top: 0;
+  display: flex;
+  gap: 10rpx;
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  background: #f3e6d4;
+  color: #72573d;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+
+.tab-active {
+  background: #8a5330;
+  color: #fff7ed;
+}
+
+.empty {
+  margin-top: 40rpx;
+  text-align: center;
+}
+
+.empty-title {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.order-card {
+  margin-top: 16rpx;
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-id {
+  font-size: 24rpx;
+  color: #6f5842;
+}
+
+.status {
+  color: #be4a24;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.order-body {
+  margin-top: 10rpx;
+  display: flex;
+  gap: 20rpx;
+  color: #5a4633;
+  font-size: 26rpx;
+}
+
+.action-btn {
+  margin-top: 12rpx;
+  border-radius: 10rpx;
+  background: #cb582f;
+  color: #fff8ee;
+}

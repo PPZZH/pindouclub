@@ -1,0 +1,65 @@
+<view class="page app-shell">
+  <view class="block-card hero">
+    <text class="title">定制拼豆订单</text>
+    <text class="minor">支持按你转好的图稿或上传参考图直接下单。</text>
+  </view>
+
+  <view class="block-card" wx:if="{{draft}}">
+    <text class="section-title">已选图稿</text>
+    <image class="preview" src="{{draft.preview}}" mode="aspectFit" />
+    <text class="minor">{{draft.gridWidth}} x {{draft.gridHeight}} · {{draft.totalBeads}} 颗</text>
+  </view>
+
+  <view class="block-card">
+    <text class="section-title">基础信息</text>
+    <input class="field" placeholder="联系人姓名" data-field="contactName" bindinput="handleInput" value="{{contactName}}" />
+    <input class="field" placeholder="手机号" type="number" data-field="phone" bindinput="handleInput" value="{{phone}}" />
+    <input class="field" placeholder="想要的风格，比如 动漫/宠物/情侣" data-field="style" bindinput="handleInput" value="{{style}}" />
+    <input class="field" placeholder="预算（元）" type="number" data-field="budget" bindinput="handleInput" value="{{budget}}" />
+    <textarea class="area" placeholder="补充说明（背景、配色、是否带底座等）" data-field="remark" bindinput="handleInput" value="{{remark}}" />
+  </view>
+
+  <view class="block-card">
+    <text class="section-title">尺寸规格</text>
+    <view class="chip-row">
+      <view
+        wx:for="{{sizeOptions}}"
+        wx:key="value"
+        class="chip {{sizeValue === item.value ? 'chip-active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="handleChooseSize"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="block-card">
+    <text class="section-title">参考图片（可选）</text>
+    <button class="ghost" bindtap="handleChooseImage">上传参考图</button>
+    <image wx:if="{{referenceImage}}" class="preview" src="{{referenceImage}}" mode="aspectFit" />
+  </view>
+
+  <view class="block-card">
+    <text class="section-title">配送方式</text>
+    <radio-group bindchange="handleDeliveryChange">
+      <label class="radio-line">
+        <radio value="express" checked="{{deliveryMethod === 'express'}}" color="#c9562e" />
+        <text>快递寄送</text>
+      </label>
+      <label class="radio-line">
+        <radio value="pickup" checked="{{deliveryMethod === 'pickup'}}" color="#c9562e" />
+        <text>到店自提</text>
+      </label>
+    </radio-group>
+    <view wx:if="{{deliveryMethod === 'express'}}" class="address-box" bindtap="handleGoAddress">
+      <text wx:if="{{address}}">{{address.receiver}} {{address.phone}} {{address.region}} {{address.detail}}</text>
+      <text wx:else>请选择收货地址</text>
+    </view>
+  </view>
+
+  <view class="block-card submit-card">
+    <text class="price">预估金额：¥{{estimatePrice}}</text>
+    <button class="accent" bindtap="handleSubmit">提交定制订单</button>
+  </view>
+</view>

@@ -1,0 +1,165 @@
+<view class="page">
+  <view class="hero">
+    <text class="eyebrow">Bead Studio</text>
+    <text class="title">照片秒转拼豆图</text>
+    <text class="subtitle">上传图片后自动映射拼豆色板，支持手动替换颜色并一键下单定制。</text>
+    <view class="quick-row">
+      <view class="quick-item" bindtap="handleGoGallery">看作品</view>
+      <view class="quick-item" bindtap="handleGoCustomize">去定制</view>
+      <view class="quick-item" bindtap="handleGoCart">购物车 {{cartCount}}</view>
+    </view>
+  </view>
+
+  <view class="card upload-card">
+    <view class="section-head">
+      <text class="section-title">1. 上传图片</text>
+      <text class="section-tip">建议头像、宠物、插画这类主体清晰的图片</text>
+    </view>
+    <button class="primary-btn" bindtap="handleChooseImage">选择图片</button>
+    <image
+      wx:if="{{imagePath}}"
+      class="preview-image"
+      src="{{imagePath}}"
+      mode="aspectFit"
+    />
+  </view>
+
+  <view class="card">
+    <view class="section-head">
+      <text class="section-title">2. 选择规格</text>
+      <text class="section-tip">分辨率越高，细节越多，颗数也越多</text>
+    </view>
+
+    <view class="chip-row">
+      <view
+        wx:for="{{sizes}}"
+        wx:key="value"
+        class="chip {{selectedSize === item.value ? 'chip-active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="handleSelectSize"
+      >
+        {{item.label}}
+      </view>
+    </view>
+
+    <button class="accent-btn" bindtap="handleGenerate" loading="{{generating}}">
+      生成拼豆图
+    </button>
+    <view class="switch-row">
+      <text class="switch-label">显示网格线</text>
+      <switch checked="{{showGridLine}}" color="#ca5a2d" bindchange="handleToggleGridLine" />
+    </view>
+    <view class="switch-row">
+      <text class="switch-label">智能去噪（推荐）</text>
+      <switch checked="{{smartClean}}" color="#ca5a2d" bindchange="handleToggleSmartClean" />
+    </view>
+    <view class="switch-row">
+      <text class="switch-label">自动裁边（推荐）</text>
+      <switch checked="{{autoCrop}}" color="#ca5a2d" bindchange="handleToggleAutoCrop" />
+    </view>
+    <view class="switch-row">
+      <text class="switch-label">导入先抠图（纯色背景适合）</text>
+      <switch checked="{{preCutout}}" color="#ca5a2d" bindchange="handleTogglePreCutout" />
+    </view>
+    <view class="switch-row">
+      <text class="switch-label">去背景（透明导出，谨慎开）</text>
+      <switch checked="{{stripBg}}" color="#ca5a2d" bindchange="handleToggleStripBg" />
+    </view>
+  </view>
+
+  <view class="card result-card" wx:if="{{generatedImage}}">
+    <view class="section-head">
+      <text class="section-title">3. 生成结果</text>
+      <text class="section-tip">预览拼豆效果，并查看颜色与颗数统计</text>
+    </view>
+
+    <view class="result-panel">
+      <image
+        class="result-image"
+        src="{{generatedImage}}"
+        mode="aspectFit"
+        bindtap="handlePreviewGenerated"
+      />
+      <text class="preview-tip">点图片可放大预览，满意后再下载</text>
+
+      <view class="stats-panel">
+        <view class="summary-grid">
+          <view class="summary-box">
+            <text class="summary-label">网格尺寸</text>
+            <text class="summary-value">{{gridText}}</text>
+          </view>
+          <view class="summary-box">
+            <text class="summary-label">总颗数</text>
+            <text class="summary-value">{{totalBeads}}</text>
+          </view>
+          <view class="summary-box">
+            <text class="summary-label">使用颜色</text>
+            <text class="summary-value">{{colorStats.length}}</text>
+          </view>
+          <view class="summary-box">
+            <text class="summary-label">预估尺寸</text>
+            <text class="summary-value">{{sizeEstimate}}</text>
+          </view>
+        </view>
+
+        <view class="legend">
+          <view
+            class="legend-item {{activePaletteIndex === item.paletteIndex ? 'legend-item-active' : ''}}"
+            wx:for="{{displayColorStats}}"
+            wx:key="name"
+            data-index="{{item.paletteIndex}}"
+            bindtap="handlePickSourceColor"
+          >
+            <view class="legend-swatch" style="background: {{item.hex}};"></view>
+            <view class="legend-meta">
+              <text class="legend-name">{{item.name}}</text>
+              <text class="legend-count">{{item.count}} 颗</text>
+            </view>
+          </view>
+        </view>
+        <button
+          wx:if="{{canExpandColors}}"
+          class="fold-btn"
+          bindtap="handleToggleColorList"
+        >
+          {{showAllColors ? '收起颜色用量' : '展开全部颜色用量'}}
+        </button>
+      </view>
+    </view>
+
+    <view class="replace-box">
+      <text class="replace-title">颜色微调：先点上面要替换的颜色，再点新颜色</text>
+      <view class="palette-wrap">
+        <view
+          wx:for="{{palette}}"
+          wx:key="name"
+          class="palette-dot {{activePaletteIndex === index ? 'palette-dot-active' : ''}}"
+          style="background: {{item.hex}};"
+          data-index="{{index}}"
+          bindtap="handleReplaceColor"
+        ></view>
+      </view>
+    </view>
+
+    <button
+      class="ghost-btn {{!hasPreviewed ? 'ghost-btn-disabled' : ''}}"
+      bindtap="handleSaveImage"
+    >
+      {{hasPreviewed ? '满意了，保存到相册' : '先点图预览，再保存'}}
+    </button>
+    <button class="accent-btn" bindtap="handleGoCustomize">按此图定制下单</button>
+  </view>
+
+  <canvas
+    type="2d"
+    id="sourceCanvas"
+    class="hidden-canvas"
+    canvas-id="sourceCanvas"
+  ></canvas>
+  <canvas
+    type="2d"
+    id="resultCanvas"
+    class="hidden-canvas"
+    canvas-id="resultCanvas"
+  ></canvas>
+</view>

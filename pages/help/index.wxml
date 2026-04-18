@@ -1,0 +1,15 @@
+<view class="page app-shell">
+  <view class="block-card hero">
+    <text class="title">帮助中心</text>
+    <text class="minor">常见问题与客服联系都在这里。</text>
+  </view>
+
+  <view class="block-card" wx:for="{{faqs}}" wx:key="q">
+    <text class="q">Q：{{item.q}}</text>
+    <text class="a">A：{{item.a}}</text>
+  </view>
+
+  <view class="block-card">
+    <button class="accent" bindtap="handleCopyContact">复制客服微信</button>
+  </view>
+</view>

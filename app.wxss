@@ -1,0 +1,28 @@
+page {
+  min-height: 100%;
+  background: linear-gradient(180deg, #f6efe4 0%, #f0e2cd 100%);
+  color: #2e241b;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+view,
+text,
+button {
+  box-sizing: border-box;
+}
+
+.app-shell {
+  padding: 24rpx;
+}
+
+.block-card {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 252, 246, 0.95);
+  box-shadow: 0 10rpx 24rpx rgba(95, 68, 38, 0.08);
+}
+
+.minor {
+  color: #876f58;
+}

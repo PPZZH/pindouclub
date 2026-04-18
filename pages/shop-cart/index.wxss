@@ -1,0 +1,111 @@
+.empty {
+  margin-top: 80rpx;
+  text-align: center;
+}
+
+.empty-title {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.accent {
+  margin-top: 14rpx;
+  border-radius: 14rpx;
+  background: #c8562e;
+  color: #fff8ef;
+}
+
+.row {
+  display: flex;
+  gap: 14rpx;
+}
+
+.cover {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 12rpx;
+}
+
+.meta {
+  flex: 1;
+}
+
+.name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.stepper {
+  margin-top: 12rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.step-btn,
+.delete-btn {
+  border-radius: 10rpx;
+  font-size: 22rpx;
+}
+
+.step-btn {
+  width: 54rpx;
+}
+
+.delete-btn {
+  margin-left: 8rpx;
+  background: #f4e3d0;
+  color: #7a5536;
+}
+
+.count {
+  width: 46rpx;
+  text-align: center;
+}
+
+.section-title {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.address-box {
+  padding: 16rpx;
+  border-radius: 12rpx;
+  background: #f7efdf;
+  color: #6e563f;
+  font-size: 24rpx;
+}
+
+.remark {
+  margin-top: 12rpx;
+  width: 100%;
+  min-height: 130rpx;
+  padding: 16rpx;
+  border-radius: 12rpx;
+  background: #f5ede1;
+  font-size: 24rpx;
+}
+
+.total-card {
+  margin-bottom: 40rpx;
+}
+
+.count-line {
+  display: block;
+  color: #7b624b;
+  font-size: 24rpx;
+}
+
+.price {
+  display: block;
+  margin-top: 10rpx;
+  margin-bottom: 12rpx;
+  font-size: 38rpx;
+  color: #b63f20;
+  font-weight: 700;
+}

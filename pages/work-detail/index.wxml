@@ -1,0 +1,31 @@
+<view class="page app-shell" wx:if="{{item}}">
+  <view class="block-card banner">
+    <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+    <view class="overlay">
+      <text class="title">{{item.title}}</text>
+      <text class="sub" wx:if="{{type === 'work'}}">{{item.category}} · {{item.priceRange}}</text>
+      <text class="sub" wx:if="{{type === 'product'}}">¥{{item.price}} · {{item.cycle}}</text>
+    </view>
+  </view>
+
+  <view class="block-card">
+    <text class="desc">{{item.desc}}</text>
+    <view class="tag-row" wx:if="{{item.tags && item.tags.length}}">
+      <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="tag-row" wx:if="{{item.specs && item.specs.length}}">
+      <text class="tag" wx:for="{{item.specs}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="block-card action-card">
+    <button class="ghost" wx:if="{{type === 'work'}}" bindtap="handleToggleFavorite">
+      {{favorite ? '取消收藏' : '收藏这款风格'}}
+    </button>
+    <button class="accent" bindtap="handleGoCustomize">
+      参考这个风格定制
+    </button>
+    <button class="accent" wx:if="{{type === 'product'}}" bindtap="handleAddToCart">加入购物车</button>
+    <button class="ghost" wx:if="{{type === 'product'}}" bindtap="handleGoCart">去购物车结算</button>
+  </view>
+</view>

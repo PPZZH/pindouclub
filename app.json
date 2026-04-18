@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/gallery/index",
+    "pages/orders/index",
+    "pages/profile/index",
+    "pages/work-detail/index",
+    "pages/customize/index",
+    "pages/shop-cart/index",
+    "pages/order-detail/index",
+    "pages/address/index",
+    "pages/help/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "拼豆工坊",
+    "navigationBarBackgroundColor": "#f5eee3",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6efe4",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#7d654b",
+    "selectedColor": "#c7542d",
+    "backgroundColor": "#fff9f2",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "转图"
+      },
+      {
+        "pagePath": "pages/gallery/index",
+        "text": "作品"
+      },
+      {
+        "pagePath": "pages/orders/index",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

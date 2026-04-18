@@ -1,0 +1,39 @@
+<view class="page app-shell">
+  <view class="tab-row block-card">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="*this"
+      class="tab {{tab === item ? 'tab-active' : ''}}"
+      data-item="{{item}}"
+      bindtap="handleSwitchTab"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <view wx:if="{{viewOrders.length === 0}}" class="block-card empty">
+    <text class="empty-title">还没有订单</text>
+    <text class="minor">从首页转图后就可以提交定制单，或在作品页下标准商品单。</text>
+  </view>
+
+  <view class="order-card block-card" wx:for="{{viewOrders}}" wx:key="id" bindtap="handleOpenDetail" data-id="{{item.id}}">
+    <view class="order-head">
+      <text class="order-id">{{item.id}}</text>
+      <text class="status">{{item.status}}</text>
+    </view>
+    <text class="minor">{{item.type === 'custom' ? '定制订单' : '商品订单'}} · {{item.createdAt}}</text>
+    <view class="order-body">
+      <text>金额：¥{{item.amount}}</text>
+      <text>商品数：{{item.items.length}}</text>
+    </view>
+    <button
+      size="mini"
+      class="action-btn"
+      data-id="{{item.id}}"
+      data-status="{{item.status}}"
+      catchtap="handleQuickAction"
+    >
+      {{item.status === '待确认' ? '确认方案' : item.status === '待付款' ? '模拟付款' : item.status === '已发货' ? '确认收货' : '查看详情'}}
+    </button>
+  </view>
+</view>

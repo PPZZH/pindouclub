@@ -1,0 +1,70 @@
+.banner {
+  margin-top: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cover {
+  width: 100%;
+  height: 420rpx;
+}
+
+.overlay {
+  padding: 20rpx;
+}
+
+.title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.sub {
+  display: block;
+  margin-top: 8rpx;
+  color: #7f654a;
+  font-size: 24rpx;
+}
+
+.desc {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #4e3c2c;
+}
+
+.tag-row {
+  margin-top: 14rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.tag {
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: #f4e7d5;
+  color: #7a5f45;
+  font-size: 22rpx;
+}
+
+.action-card button + button {
+  margin-top: 14rpx;
+}
+
+.ghost,
+.accent {
+  width: 100%;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+}
+
+.ghost {
+  background: #f4ebde;
+  color: #6e5034;
+}
+
+.accent {
+  background: #c7552d;
+  color: #fff8ef;
+}
